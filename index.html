@@ -23,6 +23,9 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 html{background:#262626}
+/* App añadida a la pantalla de inicio del iPad/iPhone: iPadOS difumina la parte superior de la pantalla,
+   así que se deja una banda oscura para que el difuminado caiga sobre ella y no sobre la franja */
+html.iosApp{--sup:calc(env(safe-area-inset-top,0px) + 40px)}
 body{padding-top:var(--sup)}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:13px;color:var(--texto);background:var(--fondo);display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer}
@@ -235,7 +238,7 @@ body.movil .ficha .txt{padding-right:22px}
   </nav>
   <div id="velo"></div>
   <main id="principal">
-    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612081713</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
+    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612081732</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
     <div id="avisoMovil" style="display:none"><span>Para abrir los documentos desde el móvil, conecta las carpetas del pen.</span><button class="btn prim" id="btnConectar">Conectar carpetas</button></div>
     <div id="cabecera"><h1 id="titVista">Toda la normativa</h1><span class="sub" id="subVista"></span></div>
     <div id="lista"></div>
@@ -294,7 +297,8 @@ body.movil .ficha .txt{padding-right:22px}
 </script>
 <script>
 "use strict";
-const VERSION = "v202612081713";
+if (navigator.standalone === true) document.documentElement.classList.add("iosApp");
+const VERSION = "v202612081732";
 /* ===================== Catálogo ===================== */
 const BASE_DEF = "1. Normativa";
 const BASE_BIB = "2. Bibliografías";
