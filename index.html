@@ -53,6 +53,7 @@ button{font:inherit;cursor:pointer}
 .filtros{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px}
 .chipF{border:1px solid var(--linea);background:#fff;border-radius:0;padding:2px 9px;font-size:11.5px;color:var(--suave)}
 .chipF.on{background:var(--acento);border-color:var(--acento);color:#fff}
+#infoVer{margin:10px 14px 14px;font-size:10.5px;color:#9aa5b1}
 #infoIdx{margin:16px 14px 6px;font-size:11px;color:var(--suave);line-height:1.5}
 /* Lista principal */
 #principal{flex:1;overflow:auto;padding:16px 22px 40px;min-width:0}
@@ -230,10 +231,11 @@ body.movil .ficha .txt{padding-right:22px}
     <h3>Estado</h3>
     <div class="filtros" id="filtrosEst"></div>
     <div id="infoIdx"></div>
+    <div id="infoVer"></div>
   </nav>
   <div id="velo"></div>
   <main id="principal">
-    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
+    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612081713</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
     <div id="avisoMovil" style="display:none"><span>Para abrir los documentos desde el móvil, conecta las carpetas del pen.</span><button class="btn prim" id="btnConectar">Conectar carpetas</button></div>
     <div id="cabecera"><h1 id="titVista">Toda la normativa</h1><span class="sub" id="subVista"></span></div>
     <div id="lista"></div>
@@ -292,6 +294,7 @@ body.movil .ficha .txt{padding-right:22px}
 </script>
 <script>
 "use strict";
+const VERSION = "v202612081713";
 /* ===================== Catálogo ===================== */
 const BASE_DEF = "1. Normativa";
 const BASE_BIB = "2. Bibliografías";
@@ -939,6 +942,7 @@ document.addEventListener("keydown", e => {
 });
 
 function iniciar(){
+  $("#infoVer").textContent = "Versión " + VERSION + (typeof MODO_APP!=="undefined" && MODO_APP ? " (app)" : "");
   const idx = cargaIndice();
   $("#infoIdx").innerHTML = idx ? `Índice: ${DOCS.length} documentos<br>Generado: ${esc(idx.generado||"")}${idx===INDICE_LOCAL?"<br><b>Guardado solo en este navegador</b> (no dentro del programa).":""}<br>Si añades documentos, pulsa «Actualizar índice».` : "";
   pintaTodo();
