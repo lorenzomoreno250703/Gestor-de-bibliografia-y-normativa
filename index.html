@@ -5,11 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#262626">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icono-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Normativa">
 <title>Gestor de bibliografías y normativas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%232f5f8f%22/%3E%3Cpath%20d%3D%22M10%2016%20L30%2019%20V52%20L10%2049%20Z%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M54%2016%20L34%2019%20V52%20L54%2049%20Z%22%20fill%3D%22%23e3ecf5%22/%3E%3Cpath%20d%3D%22M30%2019%20L32%2021%20L34%2019%20V52%20L32%2054%20L30%2052%20Z%22%20fill%3D%22%23c9d6e4%22/%3E%3Cg%20stroke%3D%22%232f5f8f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22square%22%3E%3Cpath%20d%3D%22M15%2025%20L25%2026.5%22/%3E%3Cpath%20d%3D%22M15%2031%20L25%2032.5%22/%3E%3Cpath%20d%3D%22M15%2037%20L25%2038.5%22/%3E%3Cpath%20d%3D%22M15%2043%20L21%2044%22/%3E%3Cpath%20d%3D%22M39%2026.5%20L49%2025%22/%3E%3Cpath%20d%3D%22M39%2032.5%20L49%2031%22/%3E%3Cpath%20d%3D%22M39%2038.5%20L45%2037.6%22/%3E%3C/g%3E%3Cpath%20d%3D%22M44%2010%20H52%20V27%20L48%2023.5%20L44%2027%20Z%22%20fill%3D%22%23d39b13%22/%3E%3C/svg%3E">
 <style>
@@ -23,9 +19,6 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 html{background:#262626}
-/* App añadida a la pantalla de inicio del iPad/iPhone: iPadOS difumina la parte superior de la pantalla,
-   así que se deja una banda oscura para que el difuminado caiga sobre ella y no sobre la franja */
-html.iosApp{--sup:calc(env(safe-area-inset-top,0px) + 40px)}
 body{padding-top:var(--sup)}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:13px;color:var(--texto);background:var(--fondo);display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer}
@@ -238,7 +231,7 @@ body.movil .ficha .txt{padding-right:22px}
   </nav>
   <div id="velo"></div>
   <main id="principal">
-    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612081732</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
+    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612081820</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
     <div id="avisoMovil" style="display:none"><span>Para abrir los documentos desde el móvil, conecta las carpetas del pen.</span><button class="btn prim" id="btnConectar">Conectar carpetas</button></div>
     <div id="cabecera"><h1 id="titVista">Toda la normativa</h1><span class="sub" id="subVista"></span></div>
     <div id="lista"></div>
@@ -297,8 +290,7 @@ body.movil .ficha .txt{padding-right:22px}
 </script>
 <script>
 "use strict";
-if (navigator.standalone === true) document.documentElement.classList.add("iosApp");
-const VERSION = "v202612081732";
+const VERSION = "v202612081820";
 /* ===================== Catálogo ===================== */
 const BASE_DEF = "1. Normativa";
 const BASE_BIB = "2. Bibliografías";
@@ -427,7 +419,7 @@ const CONOCIDOS = {
 // Nombres comparados sin acentos, mayúsculas ni signos: así un archivo sigue reconocido aunque se corrija su nombre
 const normNombre = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\.(pdf|txt)$/,"").replace(/[^a-z0-9]/g,"");
 const CONOCIDOS_N = {};
-for (const k in CONOCIDOS) CONOCIDOS_N[k.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\.(pdf|txt)$/,"").replace(/[^a-z0-9]/g,"")] = CONOCIDOS[k];
+for (const k in CONOCIDOS) CONOCIDOS_N[normNombre(k)] = CONOCIDOS[k];
 const $ = s => document.querySelector(s);
 const sinAcentos = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -491,7 +483,8 @@ function interpreta(ruta, tam, base){
 let BASE = BASE_DEF, DOCS = [], FAMS = [], INDICE_LOCAL = null;
 function cargaIndice(){
   let idx = window.NORMATIVA_INDICE;
-  const propio = leer("indice_escaneado", null);
+  // La app instalada siempre usa el índice del gestor del pen, nunca uno antiguo guardado en el navegador
+  const propio = (typeof MODO_APP!=="undefined" && MODO_APP) ? null : leer("indice_escaneado", null);
   if (propio && (!idx || propio.fecha > (idx.fechaMs||0))) idx = INDICE_LOCAL = propio;
   if (!idx) { DOCS=[]; return null; }
   BASE = BASE_DEF;
@@ -515,7 +508,7 @@ function relacionadas(d){
   const r = [];
   if (d.en) DOCS.forEach(x => { if (x!==d && x.en===d.en) r.push(x); });
   if (d.copias) d.copias.forEach(x => { if (!r.includes(x)) r.push(x); });
-  if (d.fam==="ehe" || d.fam==="eae") DOCS.forEach(x => { if (x.fam==="ce" && /hormig|acero/i.test(x.tit) && x.cod==="Código Estructural" && ((d.fam==="ehe")===/hormig/i.test(x.tit))) r.push(x); });
+  if (d.fam==="ehe" || d.fam==="eae") DOCS.forEach(x => { if (x.fam==="ce" && /hormig|acero/i.test(x.tit) && x.cod==="Código Estructural" && ((d.fam==="ehe")===/hormig/i.test(x.tit)) && !r.includes(x)) r.push(x); });
   return r;
 }
 
@@ -668,7 +661,6 @@ function pintaMarcasVisor(){
 }
 function alternaFav(id){ FAV.has(id)?FAV.delete(id):FAV.add(id); guardar("favoritos",[...FAV]); }
 
-/* ===================== Escanear la carpeta desde el navegador ===================== */
 /* ===================== Actualizar el índice =====================
    Se eligen las carpetas «1. Normativa» y «2. Bibliografías» y, para guardar el índice
    dentro del programa, el propio archivo .html. Así funciona aunque el programa esté en
@@ -770,6 +762,7 @@ async function abreDirectoMovil(id){
   const f = await obtenerArchivo(d);
   if (!f) { toast("Conecta la carpeta «"+(d.bib?BASE_BIB:BASE_DEF)+"» del pen."); abreDialogoIndice(); return; }
   const u = URL.createObjectURL(f); BLOBS.push(u); while (BLOBS.length>3) URL.revokeObjectURL(BLOBS.shift());
+  if (vista==="rec") pintaLista();
   const w = window.open(u, "_blank");
   if (!w) { abre(id); }   // si el navegador bloquea la apertura, se muestra el visor con el botón «Abrir PDF»
 }
@@ -880,7 +873,7 @@ async function escanear(){
     const ini = texto.indexOf("/*INDICE*/"), fin = texto.indexOf("/*FIN INDICE*/");
     let enlace = "";
     if (ini>=0 && fin>=0) {
-      const js = "window.NORMATIVA_INDICE = " + JSON.stringify(indice).replace(/</g,"\u003c") + ";";
+      const js = "window.NORMATIVA_INDICE = " + JSON.stringify(indice).replace(/</g,"\\u003c") + ";";
       const blob = new Blob([texto.slice(0, ini+10) + js + texto.slice(fin)], {type:"text/html"});
       enlace = ` <a href="${URL.createObjectURL(blob)}" download="${esc(PROPIO)}">Descargar el programa actualizado</a> y sustituye con él el del pen.`;
     }
@@ -905,7 +898,7 @@ document.addEventListener("click", ev => {
       MARC[actual.id]=(MARC[actual.id]||[]).filter(m=>!(m.p==+p && m.t===tx)); if(!MARC[actual.id].length) delete MARC[actual.id]; guardar("marcadores",MARC); pintaMarcasVisor(); return; }
   const inf = t.closest("[data-info]"); if (inf) { ev.stopPropagation(); abre(inf.dataset.info); return; }
   if (MOVIL) { const el = t.closest("[data-abre]") || t.closest(".ficha"); if (el) { const id = el.dataset.abre || el.dataset.id; const d = DOCS.find(x=>x.id===id);
-      if (d && !d.video && !(el.dataset.p && el.dataset.abre)) { abreDirectoMovil(id); return; } } }
+      if (d && !d.video) { if (el.dataset.p && el.dataset.abre) toast("Página marcada: "+el.dataset.p); abreDirectoMovil(id); return; } } }
   const ab = t.closest("[data-abre]"); if (ab) { abre(ab.dataset.abre, ab.dataset.p?+ab.dataset.p:null); return; }
   const mk = t.closest("#vMarc .marc"); if (mk) { if (actual.video) { const v=$("#vVid"); v.currentTime=+mk.dataset.p; v.play().catch(()=>{}); } else { $("#vPag").value=mk.dataset.p; cargaPdf(+mk.dataset.p); } return; }
   const fi = t.closest(".ficha"); if (fi) { abre(fi.dataset.id); return; }
@@ -941,7 +934,11 @@ $("#btnPantalla").onclick = () => {
   document.documentElement.requestFullscreen().catch(()=>{});
 };
 document.addEventListener("keydown", e => {
-  if (e.key==="Escape" && $("#visor").classList.contains("on")) cierra();
+  if (e.key==="Escape") {
+    if ($("#dlgIdx").classList.contains("on")) { $("#dlgIdx").classList.remove("on"); return; }
+    if (document.body.classList.contains("menuAbierto")) { document.body.classList.remove("menuAbierto"); return; }
+    if ($("#visor").classList.contains("on")) cierra();
+  }
   if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="f" && !$("#visor").classList.contains("on")) { e.preventDefault(); $("#busca").focus(); }
 });
 
