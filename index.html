@@ -274,7 +274,7 @@ body.movil .ficha .txt{padding-right:22px}
   </nav>
   <div id="velo"></div>
   <main id="principal">
-    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612161115</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
+    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612161224</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
     <div id="avisoMovil" style="display:none"><span>Para abrir los documentos desde el móvil, conecta las carpetas del pen.</span><button class="btn prim" id="btnConectar">Conectar carpetas</button></div>
     <div id="cabecera"><h1 id="titVista">Toda la normativa</h1><span class="sub" id="subVista"></span></div>
     <div id="lista"></div>
@@ -333,7 +333,7 @@ body.movil .ficha .txt{padding-right:22px}
 </script>
 <script>
 "use strict";
-const VERSION = "v202612161115";
+const VERSION = "v202612161224";
 /* ===================== Catálogo ===================== */
 const BASE_DEF = "1. Normativa";
 const BASE_BIB = "2. Bibliografías";
@@ -354,6 +354,7 @@ const FAMILIAS = [
   {id:"ehe",  carpeta:"EHE",                   nombre:"Instrucciones de hormigón",   icono:"Icono_EHE.ico"},
   {id:"nbe",  carpeta:"NBE",                   nombre:"NBE y NTE",                   icono:"Icono_NBE.ico"},
   {id:"mv",   carpeta:"MV",                    nombre:"Normas MV",                   icono:"Icono_NBE.ico"},
+  {id:"ensh", carpeta:"Ensayos hormigón",      nombre:"Ensayos de hormigón",             icono:ICO_GEN},
   {id:"ens",  carpeta:"Ensayos metálicos",     nombre:"Ensayos de materiales metálicos", icono:ICO_GEN},
   {id:"alu",  carpeta:"Aluminosis",            nombre:"Aluminosis",                  icono:ICO_GEN}
 ];
@@ -368,6 +369,8 @@ const SERIES = {"1990":["Bases de cálculo","EN 1990 - Bases de cálculo.ico"],"
   "1998":["Sismo","EN 1998 - Sismo.ico"],"1999":["Aluminio","EN 1999 - Aluminio.ico"],
   "19100":["Vidrio","EN 19100 - Vidrio.ico"],"19101":["Polímeros reforzados con fibras","CEN-TS 19101 - Polímeros reforzados con fibras.ico"],
   "19102":["Membranas tensadas","CEN-TS 19102 - Membranas tensadas.ico"],"19103":["Madera-hormigón","EN 1995 - Madera.ico"]};
+// normas UNE nacionales: título, estado y nota
+const UNE_N = {"83302":["Ensayos de hormigón. Extracción y conservación de probetas testigo","derogada","Anulada y sustituida por UNE-EN 12504-1"]};
 const PARTES = {
   "1990":"Bases de cálculo de estructuras",
   "1990-1":"Bases de cálculo de estructuras y del proyecto geotécnico",
@@ -495,6 +498,10 @@ function interpreta(ruta, tam, base){
   else if ((m = archivo.match(/^UNE-EN[_ ]ISO[_ ](\d+)((?:-\d+)*)=(\d{4})/i))) {
     const k=m[1]+m[2]; d.cod="UNE-EN ISO "+k+":"+m[3]; d.anio=+m[3]; d.est="vigente";
     d.tit=(ISO[m[1]]||"")+(ISO[k]?". "+ISO[k]:"");
+  }
+  else if ((m = archivo.match(/^UNE[_ ](\d{4,5})((?:-\d+)*)=(\d{4})/i))) {
+    const k=m[1]+m[2]; d.cod="UNE "+k+":"+m[3]; d.anio=+m[3];
+    const u=UNE_N[k]; d.tit=u?u[0]:""; d.est=u?u[1]:"vigente"; if (u&&u[2]) d.nota=u[2];
   }
   else if ((m = archivo.match(/^AN[_ ]UNE-EN[_ ]?(\d{4})((?:-\d+)*)\s*(\(\d+\))?\.pdf$/i))) {
     porSerie=true; d.en = m[1]+m[2]; d.gen=1; d.cod="AN UNE-EN "+d.en; d.tit="Anejo Nacional. "+(PARTES[d.en]||SERIES[m[1]][0]); d.est="vigente";
@@ -1124,6 +1131,8 @@ const iaDoc = ruta => ruta.startsWith("B:") ? DOCS.find(d => d.bib && d.ruta ===
 // nombre con que se cita cada libro de la bibliografía
 const IA_TIT_BIB = {
   "Hormigón Armado - Pedro Jiménez Montoya - 14va Edición.pdf": "Jiménez Montoya, García Meseguer y Morán. Hormigón armado, 14.ª ed.",
+  "4. La bibliografia/Cimentaciones/Bibliografía/Manual de ingeniería geológica.PDF": "Manual de ingeniería geológica",
+  "4. La bibliografia/Geotecnia y cimientos/Externo/Ensayos de áridos_Intromac.pdf": "Intromac. Ensayos de áridos",
   "Montoya_w_abacos_diagramas_escalas.pdf": "Jiménez Montoya. Hormigón armado: ábacos, diagramas y escalas",
   "4. La bibliografia/TOP LIBROS/Calavera/Tomo 1 Hormigón Calavera.pdf": "Calavera. Proyecto y cálculo de estructuras de hormigón, tomo I",
   "4. La bibliografia/TOP LIBROS/Calavera/Tomo 2 Hormigón Calavera.pdf": "Calavera. Proyecto y cálculo de estructuras de hormigón, tomo II",
@@ -1354,6 +1363,9 @@ function iaRecupera(q, previa){
     let terminos = iaAmplia(q) + (sigue ? " " + iaAmplia(previa) : "");
     const qn = (q + (sigue ? " " + previa : "")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
     IA.prefs = IA_PREFS.filter(([rq]) => rq.test(qn)).map(([, rd, p]) => [rd, p]);
+    // códigos de norma citados en la pregunta (83302, 12504-1, 6892-1…): prioridad al archivo que los lleva
+    (qn.match(/\b\d{5}(?:-\d+)*\b|\b\d{4}(?:-\d+)+\b/g) || []).forEach(c =>
+      IA.prefs.unshift([new RegExp("[_ -]" + c.replace(/-/g, "[-_ ]?") + "(?![\\d])"), 3]));
     IA.antiguas = IA_ANTIGUAS.test(q + " " + previa);
     const todos = iaBusca(IA.B, [[q,1],[sigue ? previa : "", .5],[terminos,.6]], 12, iaPeso, {frase: q, tipo: iaTipo(q), extra: terminos}).filter(x=>x.s>0);
     // con «normativa y bibliografía», como mucho 2 de las 5 fuentes son libros: la norma manda
