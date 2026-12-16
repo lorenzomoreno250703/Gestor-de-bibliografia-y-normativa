@@ -192,6 +192,48 @@ body.movil .ficha .txt{padding-right:22px}
   #dlgIdx .caja{width:96vw}
   #avisoMovil{flex-wrap:wrap}
 }
+/* ===== Preguntar a la IA ===== */
+#iaPanel{display:flex;flex-direction:column;gap:12px;max-width:980px}
+#iaEstado{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--panel);border:1px solid var(--linea);font-size:12.5px}
+#iaEstado .pto{width:9px;height:9px;background:#b9c2cc;flex:none}
+#iaEstado.ok .pto{background:var(--vig)} #iaEstado.mal .pto{background:var(--der)}
+#iaEstado .der{margin-left:auto;display:flex;gap:6px;align-items:center}
+#iaEstado select{height:26px;border:1px solid var(--in-b);background:#fff;border-radius:0}
+#iaChat{display:flex;flex-direction:column;gap:10px}
+.iaP{align-self:flex-end;max-width:85%;background:var(--acento);color:#fff;padding:9px 12px;white-space:pre-wrap;line-height:1.45}
+.iaR{background:var(--panel);border:1px solid var(--linea);padding:12px 14px;line-height:1.55}
+.iaR .txt p{margin:0 0 8px} .iaR .txt ul{margin:0 0 8px;padding-left:20px}
+.iaR .fase{color:var(--suave);font-style:italic}
+.iaBus{font-size:11px;color:var(--suave);margin:-2px 0 8px}
+.iaFormula{display:block;width:fit-content;margin:6px 0 10px;padding:8px 10px;background:#fff;border:1px solid var(--linea);border-left:3px solid var(--acento);cursor:pointer;max-width:100%;overflow-x:auto}
+.iaFormula img{display:block;height:auto;max-width:100%}
+.iaFormula figcaption{font-size:11px;color:var(--suave);margin-top:4px}
+.iaFormula:hover{border-color:var(--in-b)}
+.iaForms{margin-top:10px;border-top:1px solid var(--linea);padding-top:6px}
+.iaForms>summary{cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--suave);font-weight:600;padding:4px 0;user-select:none}
+.iaForms>summary:hover{color:var(--acento)}
+.iaForms .fOcultar,.iaForms[open] .fMostrar{display:none}
+.iaForms[open] .fOcultar{display:inline}
+.iaVerF{color:var(--acento);border-bottom:1px dotted var(--acento);cursor:pointer;font-weight:600}
+.iaFormula.iaDestaca{border-color:var(--acento);box-shadow:0 0 0 2px var(--acento-c)}
+.iaCita{display:inline-block;min-width:18px;padding:0 4px;margin:0 1px;background:var(--acento-c);color:var(--acento);border:1px solid var(--in-b);font-size:11px;font-weight:600;text-align:center;cursor:pointer;vertical-align:1px;line-height:16px}
+.iaCita:hover{background:var(--acento);color:#fff}
+.iaFuentes{margin-top:10px;border-top:1px solid var(--linea);padding-top:8px;display:flex;flex-direction:column;gap:3px}
+.iaFuentes h5{margin:0 0 3px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--suave)}
+.iaF{display:flex;gap:8px;align-items:baseline;cursor:pointer;padding:3px 4px;font-size:12.5px}
+.iaF:hover{background:#f1f4f8}
+.iaF .n{flex:none;width:22px;color:var(--acento);font-weight:600}
+.iaF .p{flex:none;color:var(--suave)}
+.iaF .e{flex:none;font-size:10.5px;padding:0 5px;border:1px solid currentColor}
+.iaF.sin{cursor:default;color:var(--suave)}
+#iaForm{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:-40px;background:var(--fondo);padding:8px 0 10px}
+#iaTxt{flex:1;min-height:54px;max-height:200px;resize:vertical;border:1px solid var(--in-b);border-radius:0;padding:8px 10px;font:inherit;font-size:14px}
+#iaForm .btn{height:34px}
+.iaAyuda{background:var(--panel);border:1px solid var(--linea);padding:12px 14px;line-height:1.55;font-size:13px}
+.iaAyuda ol{margin:6px 0 0;padding-left:20px}
+.iaAyuda code{background:var(--in);padding:0 4px}
+.iaEj{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.iaEj button{border:1px solid var(--in-b);background:var(--in);padding:5px 9px;cursor:pointer;border-radius:0;font:inherit;font-size:12.5px}
 #pantallaPen{flex-direction:column;align-items:center;text-align:center;gap:12px;padding:40px 16px}
 #pantallaPen img{width:84px;height:84px}
 #pantallaPen h2{margin:0;font-size:18px}
@@ -219,6 +261,7 @@ body.movil .ficha .txt{padding-right:22px}
     <div class="nav" data-v="fav"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span>Favoritos<span class="n" id="nFav"></span></div>
     <div class="nav" data-v="rec"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Consultadas recientemente</div>
     <div class="nav" data-v="marc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>Páginas marcadas<span class="n" id="nMarc"></span></div>
+    <div class="nav" data-v="ia" id="navIA"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>Preguntar a ClaudIA</div>
     <h3>Normativa</h3>
     <div id="navFam"></div>
     <h3>Bibliografía</h3>
@@ -231,7 +274,7 @@ body.movil .ficha .txt{padding-right:22px}
   </nav>
   <div id="velo"></div>
   <main id="principal">
-    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612081820</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
+    <div id="pantallaPen" style="display:none"><img src="icono-192.png" alt=""><h2>Gestor de bibliografías y normativas</h2><div style="color:var(--suave);font-size:12px">Versión v202612161115</div><p id="ppTxt"></p><button class="btn prim" id="ppBtn">Abrir el pen</button><button class="btn" id="ppCarpetas">Elegir carpetas</button></div>
     <div id="avisoMovil" style="display:none"><span>Para abrir los documentos desde el móvil, conecta las carpetas del pen.</span><button class="btn prim" id="btnConectar">Conectar carpetas</button></div>
     <div id="cabecera"><h1 id="titVista">Toda la normativa</h1><span class="sub" id="subVista"></span></div>
     <div id="lista"></div>
@@ -290,7 +333,7 @@ body.movil .ficha .txt{padding-right:22px}
 </script>
 <script>
 "use strict";
-const VERSION = "v202612081820";
+const VERSION = "v202612161115";
 /* ===================== Catálogo ===================== */
 const BASE_DEF = "1. Normativa";
 const BASE_BIB = "2. Bibliografías";
@@ -333,7 +376,7 @@ const PARTES = {
   "1991-1-3":"Cargas de nieve","1991-1-4":"Acciones del viento","1991-1-5":"Acciones térmicas","1991-1-6":"Acciones durante la ejecución",
   "1991-1-7":"Acciones accidentales","1991-1-8":"Acciones del oleaje y de las corrientes","1991-1-9":"Acciones del hielo atmosférico",
   "1991-2":"Cargas de tráfico en puentes","1991-3":"Acciones inducidas por grúas y maquinaria","1991-4":"Silos y depósitos",
-  "1992-1-1":"Reglas generales y reglas para edificación","1992-1-2":"Proyecto de estructuras sometidas al fuego","1992-2":"Puentes de hormigón",
+  "1992-1-1":"Reglas generales y reglas para edificación","1992-3":"Estructuras de contención de líquidos y materiales","1992-1-2":"Proyecto de estructuras sometidas al fuego","1992-2":"Puentes de hormigón",
   "1993-1-1":"Reglas generales y reglas para edificios","1993-1-2":"Proyecto de estructuras sometidas al fuego",
   "1993-1-3":"Perfiles y chapas conformados en frío","1993-1-4":"Aceros inoxidables","1993-1-5":"Placas planas cargadas en su plano",
   "1993-1-6":"Resistencia y estabilidad de láminas","1993-1-7":"Placas planas cargadas transversalmente","1993-1-8":"Uniones",
@@ -357,8 +400,10 @@ const PARTES = {
   "19101":"Proyecto de estructuras de polímeros reforzados con fibras","19102":"Proyecto de estructuras de membranas tensadas",
   "19103":"Estructuras mixtas de madera y hormigón",
   "1993-1-101":"Método alternativo de interacción en flexocompresión","1994-1-101":"Estructuras mixtas de doble y simple chapa (SC)",
-  "1994-1-102":"Conectores tipo «composite dowels»","1998-1-101":"Cualificación de componentes mediante ensayos cíclicos"
-};
+  "1994-1-102":"Conectores tipo «composite dowels»","1998-1-101":"Cualificación de componentes mediante ensayos cíclicos",
+  "1998-3":"Evaluación y adecuación sísmica de edificios",
+  "1998-4":"Silos, depósitos y tuberías",
+  "1998-6":"Torres, mástiles y chimeneas"};
 const ISO = {"6506":"Materiales metálicos. Ensayo de dureza Brinell","6506-1":"Método de ensayo","6506-2":"Verificación y calibración de las máquinas de ensayo","6506-3":"Calibración de los bloques patrón","6506-4":"Tabla de valores de dureza",
   "6892":"Materiales metálicos. Ensayo de tracción","6892-1":"Método de ensayo a temperatura ambiente","6892-2":"Método de ensayo a temperatura elevada","6892-3":"Método de ensayo a baja temperatura"};
 const PARTES2G = {"1997-2":"Propiedades del terreno","1997-3":"Estructuras geotécnicas","1998-1-1":"Reglas generales y acción sísmica","1998-1-2":"Edificios",
@@ -454,10 +499,11 @@ function interpreta(ruta, tam, base){
   else if ((m = archivo.match(/^AN[_ ]UNE-EN[_ ]?(\d{4})((?:-\d+)*)\s*(\(\d+\))?\.pdf$/i))) {
     porSerie=true; d.en = m[1]+m[2]; d.gen=1; d.cod="AN UNE-EN "+d.en; d.tit="Anejo Nacional. "+(PARTES[d.en]||SERIES[m[1]][0]); d.est="vigente";
     if (m[3]) d.nota="Copia duplicada";
-  } else if ((m = archivo.match(/^UNE-(ENV?)[_ ](\d{4})((?:-\d+)*)=(\d{4})(?:\((A\d|AC)=(\d{4}))?/i))) {
+  } else if ((m = archivo.match(/^(?:UNE-)?(ENV?)[_ ](\d{4})((?:-\d+)*)=(\d{4})(?:\((A\d|AC)=(\d{4}))?(?:\+(A\d)=(\d{4}))?/i))) {
     porSerie=true; d.en = m[2]+m[3]; d.gen=1; d.anio=+m[4];
-    if (m[5]) { d.cod="UNE-"+m[1]+" "+d.en+":"+m[4]+"/"+m[5]+":"+m[6]; d.tit=(m[5]==="AC"?"Corrección":"Modificación "+m[5])+". "+(PARTES[d.en]||""); d.anio=+m[6]; }
-    else { d.cod="UNE-"+m[1]+" "+d.en+":"+m[4]; d.tit=PARTES[d.en]||SERIES[m[2]]?.[0]||""; }
+    const une = /^UNE-/i.test(archivo) ? "UNE-" : "";
+    if (m[5]) { d.cod=une+m[1]+" "+d.en+":"+m[4]+"/"+m[5]+":"+m[6]; d.tit=(m[5]==="AC"?"Corrección":"Modificación "+m[5])+". "+(PARTES[d.en]||""); d.anio=+m[6]; }
+    else { d.cod=une+m[1]+" "+d.en+":"+m[4]+(m[7]?"+"+m[7]+":"+m[8]:""); d.tit=PARTES[d.en]||SERIES[m[2]]?.[0]||""; if (m[7]) d.anio=+m[8]; }
     d.est = m[1].toUpperCase()==="ENV" ? "exp" : "vigente";
   } else if ((m = archivo.match(/^CEN[-_ ]?TS[-_ ](\d{4,5})((?:-\d+)*)/i))) {
     porSerie=true; d.en = m[1]+m[2]; d.gen=2; d.cod="CEN/TS "+d.en; d.tit=PARTES[d.en]||SERIES[m[1]]?.[0]||""; d.est="ts";
@@ -570,6 +616,7 @@ function pintaLista(){
   let lista, titulo, sub="";
   const L = $("#lista");
   if (vista==="marc") { pintaMarcas(); return; }
+  if (vista==="ia" && !texto) { pintaIA(); return; }
   if (texto && !["fav","rec"].includes(vista)) { lista=DOCS; titulo="Resultados de la búsqueda"; }
   else if (vista==="todo") { lista=DOCS.filter(d=>!d.bib); titulo="Toda la normativa"; }
   else if (vista==="bib") { lista=DOCS.filter(d=>d.bib); titulo="Toda la bibliografía"; }
@@ -887,6 +934,521 @@ function bd(){ return new Promise((ok,ko)=>{ const r=indexedDB.open("normativa",
 async function leeAsa(){ try { const d=await bd(); return await new Promise(ok=>{ const q=d.transaction("asas").objectStore("asas").get(CLAVE_ASA); q.onsuccess=()=>ok(q.result||null); q.onerror=()=>ok(null); }); } catch(e){ return null; } }
 async function guardaAsa(h){ try { h = Object.fromEntries(Object.entries(h).map(([k,v])=>[k, v && (v.kind==="mapa"||v.kind==="suelto") ? null : v])); const d=await bd(); d.transaction("asas","readwrite").objectStore("asas").put(h,CLAVE_ASA); } catch(e){} }
 
+/* Buscador de fragmentos (BM25) para la IA del gestor */
+const IA_VACIAS = new Set(("de la el en y a los las del se que por con un una para es al lo como mas o su sus no sin sobre entre este esta estos estas ese esa son ser debe deben puede pueden cuando donde cual cuales segun tambien muy ya hay le les nos the of and to in for is be are by on with as or at an from that this which it its shall should may can not than into each other where when been has have was were such these those any all also see clause table figure tabla figura apartado articulo capitulo parte norma page pagina que como cuanto cual hace hacer tiene tienen valor valores").split(" "));
+// palabras de la pregunta que no son el concepto buscado
+const IA_GENERICAS = new Set("calcula calcular calculo calcularse comprueba comprobar comprobacion obtiene obtener determina determinar dimensiona dimensionar verifica verificar tipo clase hay cuale son diferencia entre sirve usa utiliza aplica deben debe hacer forma manera metodo norma normativa segun".split(" "));
+function iaTokens(t){
+  const s = (t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const m = s.match(/[a-z0-9]+(?:[.,][0-9]+)*/g) || [];
+  const out = [];
+  for (let w of m) {
+    if (w.length<2 && !/\d/.test(w)) continue;
+    if (IA_VACIAS.has(w)) continue;
+    if (w.length>4 && w.endsWith("s") && !/\d/.test(w)) w = w.slice(0,-1);
+    out.push(w);
+  }
+  return out;
+}
+// páginas de índice (líneas de puntos con números de página): casi nunca contienen la respuesta
+function iaEsIndice(t){ return (t.match(/(\.\s?){6,}|(\.\s){4,}\d/g)||[]).length >= 3; }
+// listas de símbolos y notación («Mcr momento crítico…; λLT esbeltez…»): definen términos pero no explican cómo se calcula
+function iaEsNotacion(t){ const n = (t.match(/;/g)||[]).length; return n >= 5 && n*1000/t.length >= 5 || /^\s*(\S+\s){0,6}(notación|símbolos|simbolos|notation|symbols)\b/i.test(t); }
+function iaConstruye(ind){
+  const N = ind.frag.length, post = new Map(), largo = new Uint16Array(N);
+  let total = 0;
+  for (let i=0;i<N;i++){
+    const tk = iaTokens(ind.frag[i][2]); largo[i] = Math.min(tk.length,65535); total += tk.length;
+    const tf = new Map(); for (const w of tk) tf.set(w,(tf.get(w)||0)+1);
+    for (const [w,c] of tf){ let p = post.get(w); if (!p){ p=[]; post.set(w,p); } p.push(i, c); }
+  }
+  return {ind, N, post, largo, medio: total/N};
+}
+// consulta: texto, o lista de [texto, peso] (la pregunta pesa más que los términos añadidos por la IA)
+// peso: función opcional (índice de documento → factor), p. ej. para dar menos peso a normas derogadas
+function iaBusca(B, consulta, n, peso, opc){
+  const k1=1.2, b=0.75, punt = new Map(), cubre = new Map();
+  const partes = typeof consulta==="string" ? [[consulta,1]] : consulta;
+  const pesoT = new Map();
+  for (const [t,w] of partes) for (const x of iaTokens(t)) pesoT.set(x, Math.max(pesoT.get(x)||0, w));
+  let totalW = 0;
+  for (const [w,qw] of pesoT){
+    const p = B.post.get(w); if (!p) continue;
+    const df = p.length/2, idf = Math.log(1 + (B.N - df + 0.5)/(df + 0.5));
+    totalW += qw*idf;
+    for (let j=0;j<p.length;j+=2){
+      const i=p[j], tf=p[j+1];
+      const s = qw * idf * tf*(k1+1)/(tf + k1*(1-b+b*B.largo[i]/B.medio));
+      punt.set(i,(punt.get(i)||0)+s); cubre.set(i,(cubre.get(i)||0)+qw*idf);
+    }
+  }
+  // premia los fragmentos que contienen más conceptos distintos de la consulta
+  let res = [...punt.entries()].map(([i,s]) => [i, s*Math.sqrt(cubre.get(i)/totalW)*(iaEsIndice(B.ind.frag[i][2])?0.25:iaEsNotacion(B.ind.frag[i][2])?0.45:1)]);
+  if (peso) res = res.map(([i,s])=>[i, s*peso(B.ind.frag[i][0])]);
+  res.sort((a,b)=>b[1]-a[1]);
+  // reordenación de los mejores: frases seguidas de la pregunta y tipo de fragmento (definición, cálculo)
+  if (opc && res.length) {
+    const qt = iaTokens(opc.frase || "");
+    const bigr = new Set(); for (let k=0;k+1<qt.length;k++) bigr.add(qt[k]+" "+qt[k+1]);
+    const RX_DEF = /se (define|denomina|entiende|llama|considera)n? |se entender[aá] por|definici[oó]n|terminolog[ií]a|t[eé]rminos y definiciones|is defined as|definitions|denominad[oa]s? /i;
+    const RX_DEFG = new RegExp(RX_DEF.source, "gi");
+    const RX_CAL = /⟦f[oó]rmula|se (calcula|obtiene|determina|comprobar[aá]|verificar[aá])|mediante la (expresi[oó]n|f[oó]rmula)|seg[uú]n la expresi[oó]n|de acuerdo con la expresi[oó]n|debe(r[aá])? cumplirse|should be (calculated|determined|verified)|may be (calculated|determined)/i;
+    const RX_TIT = /(?:^|[\s.;:])((?:[A-Z]\.)?\d{1,2}(?:\.\d{1,2}){0,4})\.?\s+([A-ZÁÉÍÓÚÑ][^.;:()\d]{3,80})/g;
+    const conc = [...new Set(qt.filter(w => !IA_GENERICAS.has(w)))];
+    const extra = [...new Set(iaTokens(opc.extra || "").filter(w => !conc.includes(w)))];
+    const top = res.slice(0, 150).map(([i,s]) => {
+      const txt = B.ind.frag[i][2];
+      let f = 1;
+      if (bigr.size) {
+        const tk = iaTokens(txt); let dist = new Set(), tot = 0;
+        for (let k=0;k+1<tk.length;k++) { const g = tk[k]+" "+tk[k+1]; if (bigr.has(g)) { dist.add(g); tot++; } }
+        f *= 1 + 0.3*Math.min(dist.size, 4) + 0.05*Math.min(tot, 6);
+      }
+      // el concepto aparece en el título de un apartado («3.2.1 Estados límite últimos»)
+      // índice del documento: muchos títulos seguidos en poco texto
+      const nTit = (txt.match(RX_TIT) || []).length;
+      const esIndice = nTit * 1000 / Math.max(txt.length, 200) >= 7;
+      if (esIndice) f *= 0.4;
+      if (conc.length && !esIndice) {
+        let mejor = 0;
+        for (const m of txt.matchAll(RX_TIT)) {
+          const tt = new Set(iaTokens(m[2]));
+          let c = 0; for (const w of conc) if (tt.has(w)) c++;
+          let e = 0; for (const w of extra) if (tt.has(w)) e++;
+          mejor = Math.max(mejor, c + 0.5*Math.min(e, 2));
+        }
+        const nec = Math.min(2, conc.length);
+        if (mejor >= nec) f *= 1.6; else if (mejor >= 1) f *= 1.2;
+      }
+      if (opc.tipo === "definicion") {
+        // definición del concepto: «se denominan estados límite últimos…», «Empuje activo: empuje sobre…»
+        let fuerte = false, debil = false;
+        const nec = Math.min(2, conc.length) || 1;
+        for (const m of txt.matchAll(RX_DEFG)) {
+          debil = true;
+          const vent = new Set(iaTokens(txt.slice(Math.max(0, m.index - 50), m.index + m[0].length + 70)));
+          let c = 0; for (const w of conc) if (vent.has(w)) c++;
+          if (c >= nec) { fuerte = true; break; }
+        }
+        if (!fuerte && conc.length) {
+          for (const m of txt.matchAll(/([A-ZÁÉÍÓÚÑa-záéíóúñ][\wáéíóúñ ]{2,50}):\s/g)) {
+            const tt = new Set(iaTokens(m[1])); let c = 0; for (const w of conc) if (tt.has(w)) c++;
+            if (c >= nec && tt.size <= c + 2) { fuerte = true; break; }
+          }
+        }
+        f *= fuerte ? 1.9 : debil ? 1.15 : 1;
+      }
+      if (opc.tipo === "calculo" && RX_CAL.test(txt)) f *= 1.3;
+      return [i, s*f];
+    });
+    top.sort((a,b)=>b[1]-a[1]);
+    res = top.concat(res.slice(150));
+  }
+  // como mucho 2 fragmentos por documento, para variar las fuentes
+  const porDoc = new Map(), out = []; n = n||8;
+  for (const [i,s] of res){ if (s<=0) break; const d=B.ind.frag[i][0]; const c=porDoc.get(d)||0; if (c>=2) continue; porDoc.set(d,c+1); out.push({i,s,doc:d,pag:B.ind.frag[i][1],txt:B.ind.frag[i][2]}); if (out.length>=n) break; }
+  return out;
+}
+/* Glosario para ampliar la búsqueda sin usar la IA: sinónimos de la normativa española y términos en inglés de los Eurocódigos */
+const IA_GLOSARIO = [
+ ["punzonamiento","punching shear perimetro critico control perimeter"], ["zapata","cimentacion superficial pad footing spread foundation"],
+ ["encepado","pile cap"], ["pilote","pile pilotes"], ["micropilote","micropile"], ["losa","slab placa"], ["forjado","slab floor forjados"],
+ ["viga","beam"], ["pilar","column soporte"], ["soporte","column pilar"], ["muro","wall"], ["muro de contencion","retaining wall"],
+ ["cortante","shear esfuerzo cortante"], ["flexion","bending flexion simple"], ["flector","bending moment"], ["torsion","torsion"],
+ ["axil","axial force normal"], ["compresion","compression"], ["traccion","tension"], ["pandeo","buckling inestabilidad esbeltez reducida"],
+ ["pandeo lateral","lateral torsional buckling vuelco lateral momento critico mcr chilt"], ["vuelco lateral","lateral torsional buckling pandeo lateral mcr"], ["abolladura","plate buckling local buckling"], ["esbeltez","slenderness"],
+ ["rigidez","stiffness"], ["flecha","deflection deformacion"], ["deformacion","deflection deformation"], ["fisuracion","cracking crack width abertura de fisura"],
+ ["fisura","crack cracking"], ["vibracion","vibration"], ["fatiga","fatigue"], ["fuego","fire incendio resistencia al fuego"], ["incendio","fire"],
+ ["recubrimiento","concrete cover cover"], ["clase de exposicion","exposure class"], ["durabilidad","durability"], ["anclaje","anchorage length"],
+ ["solapo","lap splice solape"], ["solape","lap splice solapo"], ["armadura","reinforcement armaduras"], ["armadura transversal","shear reinforcement cercos stirrups"],
+ ["cerco","stirrup link"], ["estribo","stirrup link cerco"], ["cuantia","reinforcement ratio"], ["hormigon","concrete"], ["acero","steel"],
+ ["acero estructural","structural steel"], ["madera","timber wood"], ["fabrica","masonry"], ["aluminio","aluminium"], ["vidrio","glass"],
+ ["pretensado","prestressed prestressing"], ["postesado","post-tensioning"], ["mixta","composite"], ["seccion mixta","composite section"],
+ ["compuesta","mixta composite"], ["conector","shear connector conectores"], ["uniones","joints connections"],
+ ["tornillo","bolt bolts"], ["soldadura","weld welding cordon"], ["cordon","weld"], ["chapa","plate"], ["clase de seccion","cross-section class"], ["seccion compuesta","seccion mixta composite section"], ["resistencia caracteristica","characteristic strength"], ["limite elastico","yield strength fy"], ["modulo de elasticidad","modulus of elasticity young"],
+ ["coeficiente parcial","partial factor"], ["coeficiente de seguridad","partial factor coeficiente parcial"], ["combinacion","combination of actions"],
+ ["acciones","actions loads cargas"], ["sobrecarga","imposed load sobrecarga de uso"],
+ ["sobrecarga de uso","imposed loads"], ["peso propio","self-weight dead load"], ["viento","wind presion dinamica"], ["presion dinamica","peak velocity pressure basic velocity pressure"], ["nieve","snow"],
+ ["sismo","seismic earthquake sismica"], ["sismica","seismic earthquake"], ["sismorresistente","seismic"], ["temperatura","thermal temperature"],
+ ["accidental","accidental"], ["impacto","impact"], ["explosion","explosion"], ["estado limite ultimo","ultimate limit state elu uls"],
+ ["estado limite de servicio","serviceability limit state els sls"], ["elu","ultimate limit state"], ["els","serviceability limit state"],
+ ["vida util","design working life"], ["terreno","ground soil suelo"], ["suelo","soil ground"], ["geotecnico","geotechnical"],
+ ["capacidad portante","bearing resistance hundimiento"], ["hundimiento","bearing capacity"], ["asiento","settlement"], ["empuje","earth pressure"],
+ ["talud","slope"], ["puente","bridge puentes"], ["pasarela","footbridge"], ["silo","silo"], ["deposito","tank"], ["torre","tower"],
+ ["chimenea","chimney"], ["grua","crane"], ["camino de rodadura","crane runway"], ["diafragma","diaphragm"], ["arriostramiento","bracing"],
+ ["imperfeccion","imperfection"], ["segundo orden","second order"], ["ductilidad","ductility"],
+ ["aluminosis","cemento aluminoso"], ["patologia","damage"], ["dureza","hardness brinell"], ["corrosion","corrosion"],
+ ["galvanizado","galvanized"], ["inoxidable","stainless"], ["cable","cable"], ["tirante","tie"], ["biela","strut"], ["bielas y tirantes","strut and tie"],
+ ["mensula","corbel"], ["cargas concentradas","concentrated loads"], ["placa de anclaje","base plate"], ["pernos","anchor bolts"]
+];
+const IA_GLOS = IA_GLOSARIO.map(([a,b]) => [iaTokens(a).join(" "), b]);
+function iaAmplia(q){
+  const t = " " + iaTokens(q).join(" ") + " ", extra = [];
+  for (const [a,b] of IA_GLOS) if (a && t.includes(" " + a + " ")) extra.push(b);
+  return [...new Set(extra)].join(" ");
+}
+/* ===================== Preguntar a la IA =====================
+   El índice de texto está en IA/indice_ia.js (junto al programa) y el motor de IA se arranca
+   con IA/Arrancar IA.bat. Todo funciona en este ordenador, sin internet. */
+const IA_SERVIDOR = "http://127.0.0.1:8091";
+const IA_PESO_EST = {bib:.85, vigente:1, gen2:1, ts:.95, doc:.9, borrador:.85, exp:.8, derogada:.5, historica:.35};
+// si la pregunta nombra una norma antigua, no se penalizan las derogadas ni las históricas
+const IA_ANTIGUAS = /\b(eh-?\d|ehe|eae|nbe|nte|mv-?\d|ha-?61|pci|fl-?90|ae-?88|ncse-?94|derogad|histori|antigu)/i;
+const IA_VIGENTES = new Set(["vigente","gen2","ts","doc","borrador","exp"]);
+let IA = {B:null, cargando:null, conv:[], modo:"todas", ocupado:false, corta:null, motor:null};
+function iaCargaIndice(){
+  if (IA.B) return Promise.resolve(IA.B);
+  if (IA.cargando) return IA.cargando;
+  IA.cargando = new Promise((ok, ko) => {
+    const fin = () => { try { IA.B = iaConstruye(window.INDICE_IA); window.INDICE_IA = null; ok(IA.B); } catch(e){ ko(e); } };
+    if (window.INDICE_IA) { setTimeout(fin, 20); return; }
+    const s = document.createElement("script"); s.src = "IA/indice_ia.js";
+    s.onload = () => setTimeout(fin, 20);
+    s.onerror = () => { IA.cargando = null; ko(new Error("indice")); };
+    document.head.appendChild(s);
+  });
+  return IA.cargando;
+}
+async function iaCompruebaMotor(){
+  try {
+    const r = await fetch(IA_SERVIDOR + "/health", {cache:"no-store"});
+    if (!r.ok) { IA.motor = r.status===503 ? "cargando" : "mal"; return IA.motor; }
+    IA.motor = "ok";
+    try { const p = await (await fetch(IA_SERVIDOR + "/props")).json(); const m = (p.model_path||"").split(/[\\/]/).pop();
+      IA.tamModelo = /8b|14b|12b/i.test(m) ? "grande" : "pequeño"; } catch(e){}
+  } catch(e){ IA.motor = "apagado"; }
+  return IA.motor;
+}
+// en el índice, los libros de bibliografía llevan delante «B:»
+const iaDoc = ruta => ruta.startsWith("B:") ? DOCS.find(d => d.bib && d.ruta === ruta.slice(2)) : DOCS.find(d => !d.bib && d.ruta === ruta);
+// nombre con que se cita cada libro de la bibliografía
+const IA_TIT_BIB = {
+  "Hormigón Armado - Pedro Jiménez Montoya - 14va Edición.pdf": "Jiménez Montoya, García Meseguer y Morán. Hormigón armado, 14.ª ed.",
+  "Montoya_w_abacos_diagramas_escalas.pdf": "Jiménez Montoya. Hormigón armado: ábacos, diagramas y escalas",
+  "4. La bibliografia/TOP LIBROS/Calavera/Tomo 1 Hormigón Calavera.pdf": "Calavera. Proyecto y cálculo de estructuras de hormigón, tomo I",
+  "4. La bibliografia/TOP LIBROS/Calavera/Tomo 2 Hormigón Calavera.pdf": "Calavera. Proyecto y cálculo de estructuras de hormigón, tomo II",
+  "Números Gordos_2004.pdf": "Números gordos en el proyecto de estructuras",
+  "4. La bibliografia/Ejercicios del Código Estructural/Código Estructural Ejercicios de Hormigón armado y pretensado PDF HD.pdf": "Código Estructural. Ejercicios de hormigón armado y pretensado",
+  "4. La bibliografia/Eurocodigos/Eurocode 2 Worked Examples.pdf": "Eurocode 2. Worked examples",
+  "4. La bibliografia/Eurocodigos/How to design concrete structures using Eurocode 2.pdf": "How to design concrete structures using Eurocode 2",
+  "4. La bibliografia/TOP LIBROS/ARGUELLES TOMO V ESTRUCTURA METALICA.pdf": "Argüelles. Estructuras de acero, tomo V",
+  "4. La bibliografia/Estructura metálica/Estructuras de acero UPN.pdf": "Estructuras de acero (UPN)",
+  "4. La bibliografia/Estructura metálica/Uniones de acero UPN.pdf": "Uniones de acero (UPN)",
+  "4. La bibliografia/TOP LIBROS/Calavera/Cimentación Calavera.pdf": "Calavera. Cálculo de estructuras de cimentación",
+  "4. La bibliografia/TOP LIBROS/Calavera/Muros Calavera.pdf": "Calavera. Muros de contención y muros de sótano",
+  "4. La bibliografia/Geotecnia y cimientos/Libros/Cimentaciones Braha Das/Cimentaciones Braha Das.pdf": "Braja M. Das. Principios de ingeniería de cimentaciones",
+  "4. La bibliografia/TOP LIBROS/Mecánica de materiales/Mecánica de materiales Gere.pdf": "Gere y Goodno. Mecánica de materiales",
+  "Evaluación de la capacidad resistente de estructuras de hormigón.pdf": "Evaluación de la capacidad resistente de estructuras de hormigón",
+  "4. La bibliografia/Patología/Patología Calavera I.pdf": "Calavera. Patología de estructuras de hormigón armado y pretensado, tomo I",
+  "4. La bibliografia/Patología/Patología Calavera II.pdf": "Calavera. Patología de estructuras de hormigón armado y pretensado, tomo II"
+};
+const iaNombre = (d, ruta, sep) => !d ? ruta.replace(/^B:/,"") : d.bib ? (IA_TIT_BIB[d.ruta] || d.archivo.replace(/\.pdf$/i,"")) : d.cod + (d.tit ? sep[0] + d.tit + sep[1] : "");
+// si la pregunta nombra una norma o un material, se da más peso a esos documentos
+const IA_ELEMENTOS = /^(micro)?pilot|^pila[sr]?$|^pilar|^soporte|^column|^muro|^zapata|^encepad|^losa|^forjad|^viga|^vigueta|^cercha|^celosi|^arco|^puente|^tablero|^estrib|^anclaj|^tirante|^cable|^placa|^chapa|^perno|^tornill|^soldad|^union|^cimenta|^pantalla|^talud|^terraplen|^tunel|^boveda|^cubierta|^escalera|^marco|^portico|^nudo|^ménsula|^mensula|^correa|^panel|^fabrica|^madera/;
+const IA_RELLENO = new Set("si quiero puedo necesito calcular calcula calculo calcularlo hacer dime explica explicame entonces vale pero tambien caso ahora mismo otra".split(" "));
+const IA_PREFS = [
+  [/\b(cte|codigo tecnico|db[ -]?se)/, /^Codigo Técnico/, 2],
+  [/\b(codigo estructural|code|ce)\b/, /^Código Estructural\//, 2],
+  [/\beae\b/, /^EAE\//, 2], [/\behe\b/, /^EHE\//, 2], [/\bncse/, /^NCSE\//, 2], [/\b(nbe|nte)\b/, /^NBE\//, 2], [/\bmv\b/, /^MV\//, 2],
+  ...[0,1,2,3,4,5,6,7,8,9].map(n => [new RegExp("\\b(eurocodigo|ec) ?" + n + "\\b|\\b199" + n + "\\b"), new RegExp("Eurocódigo " + n + "/|199" + n), 2]),
+  [/\b(eurocodigo|ec) ?10\b|\b19100\b|\bvidrio/, /Eurocódigo 10\/|19100/, 2],
+  [/\bmadera/, /Eurocódigo 5\/|1995|DBSE-M/, 1.8], [/\b(fabrica|ladrillo|bloque)/, /Eurocódigo 6\/|1996|DBSE-F/, 1.5],
+  [/\balumini/, /Eurocódigo 9\/|1999/, 3], [/\bmixta/, /Eurocódigo 4\/|1994/, 1.5],
+  [/\b(acero|metalic|perfil)/, /Eurocódigo 3\/|1993|DBSE-A|EAE|CE ACERO|Anejo_22/, 1.5],
+  [/\bhormigon/, /Eurocódigo 2\/|1992|C\.E H\.A|Anejo_19|EHE/, 1.5],
+  [/\b(cimentacion|zapata|pilote|terreno|geotecn)/, /Eurocódigo 7\/|1997|DBSE-C|cimentaciones|micropilotes/, 1.4],
+  [/\b(sismo|sismic)/, /Eurocódigo 8\/|1998|NCSE/, 1.5]];
+function iaPeso(di){
+  const d = iaDoc(IA.B.ind.docs[di]); const est = d ? d.est : "doc";
+  if (IA.modo==="vigentes" && !IA_VIGENTES.has(est)) return 0;
+  if (IA.modo==="historicas" && (IA_VIGENTES.has(est) || est==="bib")) return 0;
+  if (IA.modo==="normativa" && est==="bib") return 0;
+  if (IA.modo==="bib" && est!=="bib") return 0;
+  let f = IA.antiguas ? 1 : (IA_PESO_EST[est] ?? .9);
+  const ruta = IA.B.ind.docs[di];
+  for (const [rx, peso] of IA.prefs || []) if (rx.test(ruta)) f *= peso;
+  return f;
+}
+function pintaIA(){
+  $("#titVista").textContent = "Preguntar a ClaudIA";
+  $("#subVista").textContent = "Responde solo con la normativa y la bibliografía del pen y cita el documento y la página";
+  const L = $("#lista");
+  if (!$("#iaPanel")) {
+    L.innerHTML = `<div id="iaPanel">
+      <div id="iaEstado"><span class="pto"></span><span id="iaEstTxt">Comprobando…</span>
+        <span class="der">Buscar en <select id="iaModo"><option value="todas">normativa y bibliografía</option><option value="normativa">solo normativa</option><option value="vigentes">solo normas en vigor</option><option value="historicas">solo derogadas e históricas</option><option value="bib">solo bibliografía</option></select>
+        <button class="btn" id="iaNueva" title="Empezar una conversación nueva">Nueva</button></span></div>
+      <div id="iaChat"></div>
+      <div id="iaForm"><textarea id="iaTxt" placeholder="Escribe tu pregunta (p. ej. ¿Qué recubrimiento mínimo necesito para una clase de exposición XC4?)"></textarea>
+        <button class="btn prim" id="iaEnviar">Preguntar</button></div>
+    </div>`;
+    $("#iaModo").value = IA.modo;
+    $("#iaModo").onchange = e => { IA.modo = e.target.value; };
+    $("#iaNueva").onclick = () => { if (IA.corta) IA.corta.abort(); IA.conv = []; pintaChat(); $("#iaTxt").focus(); };
+    $("#iaEnviar").onclick = () => { if (IA.ocupado) { if (IA.corta) IA.corta.abort(); return; } const q = $("#iaTxt").value.trim(); if (q) { $("#iaTxt").value=""; iaPregunta(q); } };
+    $("#iaTxt").addEventListener("keydown", e => { if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); $("#iaEnviar").click(); } });
+    pintaChat();
+  }
+  iaEstado();
+}
+async function iaEstado(){
+  const e = $("#iaEstado"); if (!e) return;
+  const st = await iaCompruebaMotor();
+  e.classList.toggle("ok", st==="ok"); e.classList.toggle("mal", st!=="ok");
+  $("#iaEstTxt").textContent = st==="ok" ? "ClaudIA preparada (modelo " + (IA.tamModelo||"local") + ")" :
+    st==="cargando" ? "ClaudIA se está cargando, espera unos segundos…" : "ClaudIA no está arrancada";
+  // mientras la IA no esté lista y se vea esta pantalla, se vuelve a comprobar cada pocos segundos
+  clearTimeout(iaEstado.t);
+  if (st!=="ok" && vista==="ia") iaEstado.t = setTimeout(iaEstado, st==="cargando" ? 2500 : 5000);
+  if (!IA.conv.length) pintaChat();
+}
+const IA_EJEMPLOS = ["¿Qué recubrimiento mínimo necesito para una clase de exposición XC4?", "¿Cuál es el coeficiente parcial γM0 del acero?",
+  "¿Cómo se calcula la presión dinámica del viento según el CTE?", "¿Qué limitaciones de flecha se piden para forjados?"];
+function pintaChat(){
+  const C = $("#iaChat"); if (!C) return;
+  if (!IA.conv.length) {
+    const apagado = IA.motor && IA.motor!=="ok" && IA.motor!=="cargando";
+    C.innerHTML = `<div class="iaAyuda">${apagado ? `<b>Para usar ClaudIA, arráncala primero:</b><ol>
+        <li>Abre la carpeta <code>IA</code> del pen.</li>
+        <li>Haz doble clic en <code>Arrancar IA.bat</code> y deja abierta la ventana negra que aparece.</li>
+        <li>Espera a que este recuadro se ponga en verde (la primera vez tarda hasta un minuto en cargar el modelo).</li></ol>` :
+      `<b>Pregunta lo que quieras sobre la normativa y la bibliografía del pen.</b> ClaudIA busca los fragmentos que tratan del tema, responde solo con lo que dicen y cita cada dato con un número: al pulsarlo se abre la norma por esa página. Comprueba siempre los valores en la norma antes de usarlos.`}
+      <div class="iaEj">${IA_EJEMPLOS.map(t=>`<button data-iaej="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
+    C.querySelectorAll("[data-iaej]").forEach(b => b.onclick = () => { $("#iaTxt").value = b.dataset.iaej; $("#iaTxt").focus(); });
+    return;
+  }
+  const pr = $("#principal"), abajo = pr.scrollHeight - pr.scrollTop - pr.clientHeight < 140;
+  C.innerHTML = IA.conv.map((m,k) => m.rol==="p" ? `<div class="iaP">${esc(m.txt)}</div>` :
+    `<div class="iaR" id="iaR${k}">${m.terminos||m.tiempo?`<div class="iaBus">${m.terminos?"Buscado también: "+esc(m.terminos):""}${m.tiempo?(m.terminos?". ":"")+"Respondido en "+m.tiempo:""}</div>`:""}<div class="txt">${m.fase?`<span class="fase">${esc(m.fase)}</span>`:iaFormato(m.txt, m.fuentes, !(IA.ocupado && k === IA.conv.length-1))}</div>${iaFuentesHtml(m)}</div>`).join("");
+  if (abajo) pr.scrollTop = pr.scrollHeight;
+}
+function iaFuentesHtml(m){
+  if (!m.fuentes || !m.fuentes.length || m.fase) return "";
+  const usadas = new Set((m.txt.match(/\[(\d+)\]/g)||[]).map(x=>+x.slice(1,-1)));
+  const lista = m.fuentes.map((f,i)=>({f,n:i+1})).filter(x=>!usadas.size || usadas.has(x.n));
+  if (!lista.length) return "";
+  return `<div class="iaFuentes"><h5>Fuentes</h5>${lista.map(({f,n}) => {
+    const d = iaDoc(f.ruta), e = d ? (ESTADOS[d.est]||ESTADOS.doc) : null;
+    return `<div class="iaF${d?"":" sin"}"${d?` data-abre="${esc(d.id)}" data-p="${f.pag}"`:""}><span class="n">[${n}]</span><span>${esc(iaNombre(d, f.ruta, [". ",""]))}</span><span class="p">pág. ${f.pag}</span>${e?`<span class="e est ${e.c}">${e.t}</span>`:""}</div>`; }).join("")}</div>`;
+}
+function iaSinLatex(t){
+  if (!/[\\$]/.test(t)) return t;
+  const G = {alpha:"α",beta:"β",gamma:"γ",delta:"δ",lambda:"λ",chi:"χ",sigma:"σ",tau:"τ",phi:"φ",psi:"ψ",mu:"μ",nu:"ν",eta:"η",rho:"ρ",epsilon:"ε",varepsilon:"ε",theta:"θ",omega:"ω",Delta:"Δ",Sigma:"Σ",Phi:"Φ",cdot:"·",times:"×",leq:"≤",le:"≤",geq:"≥",ge:"≥",approx:"≈",neq:"≠",infty:"∞",sqrt:"√"};
+  t = t.replace(/\$\$?/g,"").replace(/\\(text|mathrm|mathbf|left|right)\b/g,"").replace(/\\([A-Za-z]+)/g,(m,k)=> k==="frac" ? m : (G[k] ?? k));
+  for (let k=0;k<3;k++) t = t.replace(/_\{([^{}]*)\}/g,"$1").replace(/\^\{([^{}]*)\}/g,"^$1");
+  for (let k=0;k<3;k++) t = t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)");
+  return t.replace(/\\frac/g,"").replace(/\{|\}/g,"");
+}
+// imagen recortada de la expresión «num» en alguna de las fuentes (misma página, la siguiente o la anterior)
+function iaFormula(num, fuentes){
+  const ind = IA.B && IA.B.ind; if (!ind || !ind.forms || !fuentes) return null;
+  for (const pase of [0,1,-1,2,-2]) for (const f of fuentes) {
+    const di = ind.docs.indexOf(f.ruta); if (di < 0) continue;
+    const fd = ind.forms[di]; if (!fd) continue;
+    const p = f.pag + pase, l = fd[p]; if (!l) continue;
+    const x = l.find(e => e[0] === num);
+    const img = x && window.IA_F && IA_F[ind.fdir[di]] && IA_F[ind.fdir[di]][p + "_" + num];
+    if (img) return {src: img, w: x[1], h: x[2], pag: p, ruta: f.ruta};
+  }
+  return null;
+}
+function iaFormsAbiertas(){ return leer("ia_formulas_abiertas", false); }
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.classList || !d.classList.contains("iaForms")) return;
+  if (d.dataset.auto) { delete d.dataset.auto; return; }
+  guardar("ia_formulas_abiertas", d.open);
+}, true);
+document.addEventListener("click", e => {
+  const v = e.target.closest && e.target.closest("[data-verf]"); if (!v) return;
+  const r = v.closest(".iaR"), d = r && r.querySelector(".iaForms"); if (!d) return;
+  if (!d.open) d.open = true;
+  const f = [...d.querySelectorAll(".iaFormula")].find(x => x.querySelector("figcaption").textContent.startsWith("Expresión (" + v.dataset.verf + ")"));
+  (f || d).scrollIntoView({behavior:"smooth", block:"center"});
+  if (f) { f.classList.add("iaDestaca"); setTimeout(() => f.classList.remove("iaDestaca"), 1500); }
+});
+// carga (una sola vez) el archivo de fórmulas de cada norma citada: IA/formulas/<carpeta>.js
+const IA_FCARGA = {};
+function iaCargaFormulas(rutas){
+  const ind = IA.B && IA.B.ind; if (!ind || !ind.forms) return Promise.resolve();
+  return Promise.all([...new Set(rutas)].map(r => {
+    const di = ind.docs.indexOf(r); if (di < 0 || !ind.forms[di]) return null;
+    const fd = ind.fdir[di];
+    if (!IA_FCARGA[fd]) IA_FCARGA[fd] = new Promise(ok => { const sc = document.createElement("script"); sc.src = "IA/formulas/" + fd + ".js"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+    return IA_FCARGA[fd];
+  }));
+}
+function iaFiguraHtml(num, fm){
+  const d = iaDoc(fm.ruta);
+  return `<figure class="iaFormula"${d?` data-abre="${esc(d.id)}" data-p="${fm.pag}"`:""} title="Abrir el documento por esta página"><img src="${esc(fm.src)}" alt="Expresión (${esc(num)})" style="width:${Math.round(fm.w*0.56)}px"><figcaption>Expresión (${esc(num)})${d?", "+esc(d.bib?iaNombre(d,"",["",""]):d.cod)+", pág. "+fm.pag:""}</figcaption></figure>`;
+}
+const IA_NUM = "[A-Z]{0,2}\\.?\\d+(?:\\.\\d+){0,3}[a-z]?";
+function iaFormato(t, fuentes, final){
+  t = iaSinLatex(t);
+  // marcas ⟦6.31⟧ o ⟦fórmula (6.31)⟧ → imagen de la fórmula
+  const figs = [], mostradas = new Set();
+  t = t.replace(new RegExp("⟦\\s*(?:f[oó]rmula\\s*)?\\(?\\s*(" + IA_NUM + ")\\s*\\)?\\s*⟧", "g"), (m, num) => {
+    const fm = iaFormula(num, fuentes);
+    if (!fm) return "(" + num + ")";
+    if (!mostradas.has(num)) { mostradas.add(num); figs.push(iaFiguraHtml(num, fm)); }
+    return "\u0000F" + num + "\u0000";
+  });
+  // expresiones citadas por su número sin marca: se muestran al final
+  const extra = [];
+  for (const m of t.matchAll(new RegExp("\\((" + IA_NUM + ")\\)|(?:expresi[oó]n|f[oó]rmula|ecuaci[oó]n)\\s+\\(?(" + IA_NUM + ")\\)?", "gi"))) {
+    const num = m[1] || m[2];
+    if (!num || mostradas.has(num) || !/[.A-Z]/.test(num)) continue;
+    if (final === false) continue;
+    const fm = iaFormula(num, fuentes); if (fm) { mostradas.add(num); extra.push(iaFiguraHtml(num, fm)); }
+  }
+  if (fuentes && final !== false) {
+    const citadas = new Set([...t.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap(m => m[1].split(/\s*,\s*/).map(Number)));
+    for (const n of citadas) {
+      const f = fuentes[n-1]; if (!f || !f.forms) continue;
+      for (const num of f.forms) {
+        if (mostradas.size >= 6 || mostradas.has(num)) continue;
+        const fm = iaFormula(num, [f]); if (fm) { mostradas.add(num); extra.push(iaFiguraHtml(num, fm)); }
+      }
+    }
+  }
+  let h = esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  h = h.replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (all, ns) => ns.split(/\s*,\s*/).map(n => { const f = fuentes && fuentes[+n-1]; const d = f && iaDoc(f.ruta);
+      return d ? `<span class="iaCita" data-abre="${esc(d.id)}" data-p="${f.pag}" title="${esc(d.cod)}, pág. ${f.pag}">${n}</span>` : `<span class="iaCita">${n}</span>`; }).join(""));
+  h = h.replace(/^\s*#{1,6}\s+(.+)$/gm, "<b>$1</b>");
+  const bloques = h.split(/\n{2,}/).map(b => {
+    const ls = b.split("\n");
+    if (ls.every(l => /^\s*([-*•]|\d+[.)])\s+/.test(l))) return "<ul>" + ls.map(l=>"<li>"+l.replace(/^\s*([-*•]|\d+[.)])\s+/,"")+"</li>").join("") + "</ul>";
+    return "<p>" + ls.join("<br>") + "</p>";
+  });
+  const html = bloques.join("").replace(/\u0000F([^\u0000]+)\u0000/g, (m, num) => `<span class="iaVerF" data-verf="${esc(num)}" title="Ver la fórmula">ver fórmula (${esc(num)})</span>`);
+  const todas = figs.concat(extra);
+  if (!todas.length || final === false) return html;
+  return html + `<details class="iaForms"${iaFormsAbiertas() ? " open" : ""}><summary><span class="fMostrar">Mostrar</span><span class="fOcultar">Ocultar</span> fórmulas citadas (${todas.length})</summary>${todas.join("")}</details>`;
+}
+async function iaLlama(mensajes, opciones, alTexto){
+  const r = await fetch(IA_SERVIDOR + "/v1/chat/completions", {method:"POST", headers:{"Content-Type":"application/json"}, signal: IA.corta && IA.corta.signal,
+    body: JSON.stringify(Object.assign({messages:mensajes, temperature:.2, stream:!!alTexto, chat_template_kwargs:{enable_thinking:false}}, opciones))});
+  if (!r.ok) throw new Error("motor " + r.status);
+  if (!alTexto) { const j = await r.json(); return (j.choices[0].message.content||"").replace(/<think>[\s\S]*?<\/think>/g,"").trim(); }
+  const lector = r.body.getReader(), dec = new TextDecoder(); let resto = "", todo = "";
+  for (;;) {
+    const {value, done} = await lector.read(); if (done) break;
+    resto += dec.decode(value, {stream:true});
+    const lineas = resto.split("\n"); resto = lineas.pop();
+    for (const l of lineas) {
+      if (!l.startsWith("data:")) continue; const dato = l.slice(5).trim(); if (dato==="[DONE]") continue;
+      try { const c = JSON.parse(dato).choices[0].delta.content; if (c) { todo += c; alTexto(todo.replace(/<think>[\s\S]*?(<\/think>|$)/g,"").replace(/^\s+/,"")); } } catch(e){}
+    }
+  }
+  return todo.replace(/<think>[\s\S]*?<\/think>/g,"").trim();
+}
+// Búsqueda de los fragmentos para una pregunta (se usa también en las pruebas)
+function iaRecupera(q, previa){
+    // ¿es continuación de la pregunta anterior? («y si…», «entonces…», preguntas muy cortas)
+    const propias = iaTokens(q).filter(w => !IA_RELLENO.has(w));
+    // solo se arrastra la pregunta anterior si la nueva no trae tema propio: «¿y si es de acero?» sí; «¿y un micropilote a compresión?» no
+    const tokPrev = new Set(iaTokens(previa || ""));
+    const nuevas = propias.filter(w => !tokPrev.has(w));
+    const otroElemento = nuevas.some(w => IA_ELEMENTOS.test(w));
+    const sigue = !!previa && !otroElemento && (propias.length <= 1 || (propias.length === 2 && nuevas.length <= 1));
+    // sinónimos y términos en inglés sacados del glosario (instantáneo, sin pasar por la IA)
+    let terminos = iaAmplia(q) + (sigue ? " " + iaAmplia(previa) : "");
+    const qn = (q + (sigue ? " " + previa : "")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    IA.prefs = IA_PREFS.filter(([rq]) => rq.test(qn)).map(([, rd, p]) => [rd, p]);
+    IA.antiguas = IA_ANTIGUAS.test(q + " " + previa);
+    const todos = iaBusca(IA.B, [[q,1],[sigue ? previa : "", .5],[terminos,.6]], 12, iaPeso, {frase: q, tipo: iaTipo(q), extra: terminos}).filter(x=>x.s>0);
+    // con «normativa y bibliografía», como mucho 2 de las 5 fuentes son libros: la norma manda
+    const res = []; let libros = 0;
+    for (const x of todos) {
+      const esLibro = IA.B.ind.docs[x.doc].startsWith("B:");
+      if (esLibro && IA.modo === "todas" && libros >= 2) continue;
+      res.push(x); libros += esLibro; if (res.length === 5) break;
+    }
+    // si la pregunta nombra una norma o un material con norma propia y no ha entrado ningún fragmento suyo
+    // (p. ej. el aluminio, cuyas normas están en inglés), se busca dentro de ella con los términos del glosario
+    const docs = IA.B.ind.docs;
+    for (const [rd] of IA.prefs) {
+      if (res.some(x => rd.test(docs[x.doc]))) continue;
+      const extra = iaBusca(IA.B, [[q,.5],[terminos,1]], 2, di => rd.test(docs[di]) ? iaPeso(di) : 0, {frase: q, tipo: iaTipo(q), extra: terminos}).filter(x=>x.s>0);
+      if (!extra.length) continue;
+      res.splice(Math.max(1, res.length - extra.length), extra.length, ...extra);
+      break;
+    }
+    return {res, terminos, tipo: iaTipo(q)};
+}
+// tipo de pregunta: definición o concepto, cálculo o procedimiento, u otra
+function iaTipo(q){
+  const t = q.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if (/\b(como se (calcula|obtiene|determina|comprueba|dimensiona|verifica|evalua|estima)|como (calculo|compruebo|obtengo|determino|dimensiono)|calcul|formula|expresion|comprobacion|dimensionado|verificacion)\b/.test(t)) return "calculo";
+  if (/\b(que es|que son|que se entiende|define|definicion|concepto|significa|tipos? de|clases? de|cuales son|que diferencia|diferencia entre)\b/.test(t)) return "definicion";
+  return "otra";
+}
+async function iaPregunta(q){
+  IA.conv.push({rol:"p", txt:q}); const r = {rol:"r", txt:"", fase:"Preparando el índice de la normativa…"}; IA.conv.push(r); pintaChat();
+  IA.ocupado = true; IA.corta = new AbortController(); const t0 = Date.now(); $("#iaEnviar").textContent = "Detener";
+  const fase = t => { r.fase = t; pintaChat(); };
+  try {
+    try { await iaCargaIndice(); } catch(e) { r.fase = null; r.txt = "No encuentro el índice de ClaudIA (el archivo IA/indice_ia.js junto a este programa). Comprueba que la carpeta IA está en el pen, al lado del gestor."; return; }
+    if (await iaCompruebaMotor() !== "ok") { r.fase = null; r.txt = IA.motor==="cargando" ? "ClaudIA todavía se está cargando. Espera unos segundos y vuelve a preguntar." : "ClaudIA no está arrancada. Abre la carpeta IA del pen y haz doble clic en «Arrancar IA.bat»; después vuelve a preguntar."; iaEstado(); return; }
+    // 1. Términos de búsqueda en español e inglés (parte de la normativa está en inglés)
+    fase("Buscando en la normativa…");
+    const previa = IA.conv.filter(m=>m.rol==="p").slice(-2, -1).map(m=>m.txt).join(" ");
+    const rec = iaRecupera(q, previa);
+    const res = rec.res; r.terminos = rec.terminos; IA.tipo = rec.tipo;
+    if (!res.length) { r.fase = null; r.txt = "No he encontrado nada sobre esto en la documentación del pen" + (IA.modo!=="todas"?" con el filtro elegido":"") + "."; return; }
+    r.fuentes = res.map(x => ({ruta:IA.B.ind.docs[x.doc], pag:x.pag}));
+    const cargaF = iaCargaFormulas(r.fuentes.map(f => f.ruta));
+    const contexto = res.map((x,i) => { const d = iaDoc(IA.B.ind.docs[x.doc]); const e = d ? (ESTADOS[d.est]||ESTADOS.doc).t : "";
+      let txt = x.txt.slice(0,1200), pmin = x.pag, pmax = x.pag;
+      const ant = IA.B.ind.frag[x.i-1], sig = IA.B.ind.frag[x.i+1];
+      if (i < 2 && ant && ant[0]===x.doc && !res.some(y=>y.i===x.i-1)) { txt = "…" + ant[2].slice(-600) + " " + txt; pmin = Math.min(pmin, ant[1]); }
+      if (i < 2 && sig && sig[0]===x.doc && !res.some(y=>y.i===x.i+1)) { txt += " " + sig[2].slice(0,700); pmax = Math.max(pmax, sig[1]); }
+      const pags = pmin === pmax ? "página " + x.pag : "páginas " + pmin + " a " + pmax;
+      r.fuentes[i].forms = [...txt.matchAll(new RegExp("⟦\\s*f[oó]rmula\\s*\\((" + IA_NUM + ")\\)", "g"))].map(m => m[1]);
+      return `[${i+1}] ${iaNombre(d, IA.B.ind.docs[x.doc], [" (",")"])}${e?", "+(d&&d.bib?"libro de la bibliografía":e.toLowerCase()):""}, ${pags}:\n${txt}`; }).join("\n\n");
+    // 2. Respuesta con citas
+    await cargaF;
+    fase("Leyendo los fragmentos encontrados…");
+    const historial = [];
+    IA.conv.slice(0,-2).slice(-4).forEach(m => historial.push({role: m.rol==="p"?"user":"assistant", content: m.txt}));
+    const sistema = "Eres ClaudIA, la asistente del gestor de normativa de un ingeniero de estructuras en España. Si te preguntan quién eres, di que eres ClaudIA y que respondes con la normativa y la bibliografía del pen. Responde en español, de forma clara y concreta (unas 250 palabras como mucho, salvo que se pida más detalle), usando EXCLUSIVAMENTE la información de los fragmentos que se te dan, que son de normas o de libros técnicos de la bibliografía. Reglas:\n" +
+      "- Después de cada dato, valor, fórmula o requisito, pon entre corchetes el número del fragmento del que sale, por ejemplo [2].\n" +
+      "- Copia los valores numéricos, tablas y fórmulas tal como aparecen; no calcules ni redondees nada que no esté en el texto.\n" +
+      "- En los fragmentos, una marca como ⟦fórmula (6.31)⟧ indica que ahí está la expresión (6.31); si la marca incluye su contenido, por ejemplo ⟦fórmula (E.6): ksB = ksp30 0,3/B⟧, esa es la fórmula y puedes usarla para explicar qué calcula. El texto desordenado que aparece justo antes de una marca es la misma fórmula mal extraída del PDF: ignóralo. Para enseñar una fórmula, escribe en tu respuesta su marca corta, por ejemplo ⟦E.6⟧, en su propia línea; el programa la mostrará como imagen. No escribas tú la fórmula.\n" +
+      "- MUY IMPORTANTE: en el texto extraído de los PDF las fracciones y fórmulas suelen salir desordenadas (por ejemplo «B 3,0 k k 30 sp sB (E.6)»). Si una fórmula no se lee con total claridad, NO la reconstruyas ni adivines qué va en el numerador o en el denominador: di qué calcula, nombra la expresión (p. ej. «expresión E.6») y pide que se consulte en la norma en esa página.\n" +
+      "- No repitas la misma información dos veces.\n" +
+      "- Explica lo que digan los fragmentos sobre la pregunta aunque sea una respuesta parcial (procedimiento, artículos aplicables, fórmulas, comprobaciones) y señala qué parte no aparece. Solo si ningún fragmento trata el tema, responde «No lo encuentro en la documentación del pen».\n" +
+      "- No uses conocimientos propios que no estén en los fragmentos.\n" +
+      "- Empieza directamente por lo concreto (fórmula, valor, artículo o procedimiento). No escribas frases vacías como «se deben seguir los requisitos de los fragmentos».\n" +
+      "- Si la pregunta no dice el material o la norma y los fragmentos son de varios (acero, hormigón, madera…), dilo y separa la respuesta por material y norma.\n" +
+      "- Resalta en negrita (con **dos asteriscos**) los conceptos clave, los valores numéricos importantes y los nombres de los artículos o apartados.\n" +
+      "- Escribe las fórmulas en texto normal (por ejemplo qb = 0,5·δ·vb²), nunca en LaTeX ni con símbolos $. En el texto extraído de los PDF los exponentes y subíndices aparecen como números o letras sueltos detrás del símbolo (vb 2 es vb²; M y,Ed es My,Ed).\n" +
+      "- Si un fragmento es de una norma derogada o histórica, indícalo.\n" +
+      "- Los fragmentos marcados como libro de la bibliografía explican y desarrollan la normativa: úsalos para explicar el porqué, el procedimiento y los ejemplos, pero los requisitos y valores obligatorios tómalos de las normas cuando estén en los fragmentos; si un dato sale solo de un libro, di que es del libro. Los libros pueden seguir normas antiguas (EHE, EH, EA): si se nota, avísalo.\n" +
+      "- Si un fragmento está en inglés, traduce al español lo que cites." +
+      (IA.tipo === "definicion" ? "\n\nEsta pregunta pide una DEFINICIÓN o un CONCEPTO. Organiza así la respuesta:\n" +
+        "1. La definición tal como la da la norma, copiada entre comillas «…», con su cita [n].\n" +
+        "2. Si los fragmentos los dan: tipos o clases, en qué se diferencian, y cuándo se aplica cada uno, cada dato con su cita.\n" +
+        "3. Si dos normas lo definen de forma distinta, indica las dos y cuál está en vigor.\n" +
+        "No expliques el concepto con tus palabras ni añadas ejemplos que no estén en los fragmentos; si falta algo, dilo." : "") +
+      (IA.tipo === "calculo" ? "\n\nEsta pregunta pide CÓMO SE CALCULA o se comprueba algo. Organiza así la respuesta:\n" +
+        "1. Qué expresión, tabla o método da la norma, con su cita [n]; si hay una marca de fórmula, escribe su marca corta (por ejemplo ⟦E.6⟧) para mostrarla.\n" +
+        "2. Qué significa cada término de la expresión, solo según lo que digan los fragmentos.\n" +
+        "3. Condiciones de aplicación, límites y casos particulares que indiquen los fragmentos.\n" +
+        "4. Si los fragmentos lo describen, los pasos de la comprobación en orden.\n" +
+        "No inventes términos, coeficientes ni pasos que no estén en los fragmentos; si algo no aparece, dilo." : "");
+    let primero = true;
+    const txt = await iaLlama([{role:"system", content:sistema}, ...historial, {role:"user", content:"Fragmentos de normativa:\n\n" + contexto + "\n\nPregunta: " + q}],
+      {max_tokens:650}, t => { if (primero) { r.fase = null; primero = false; pintaChat(); } r.txt = t; const el = $("#iaR"+(IA.conv.length-1)+" .txt"); if (el) { const pr = $("#principal"), abajo = pr.scrollHeight - pr.scrollTop - pr.clientHeight < 140; el.innerHTML = iaFormato(t, r.fuentes, false); if (abajo) pr.scrollTop = pr.scrollHeight; } });
+    r.fase = null; r.txt = txt || "ClaudIA no ha devuelto ninguna respuesta.";
+    const sg = Math.round((Date.now()-t0)/1000); r.tiempo = sg>=60 ? Math.floor(sg/60)+" min "+(sg%60)+" s" : sg+" s";
+  } catch(e) {
+    r.fase = null;
+    r.txt = e.name==="AbortError" ? (r.txt ? r.txt + "\n\n(Respuesta detenida)" : "Pregunta cancelada.") : "Se ha perdido la conexión con ClaudIA. Comprueba que la ventana de «Arrancar IA» sigue abierta. (" + (e.message||e) + ")";
+  } finally {
+    IA.ocupado = false; IA.corta = null; const b = $("#iaEnviar"); if (b) b.textContent = "Preguntar"; pintaChat();
+  }
+}
+
 /* ===================== Eventos ===================== */
 function pintaTodo(){ pintaLateral(); pintaLista(); }
 document.addEventListener("click", ev => {
@@ -967,6 +1529,7 @@ if (MOVIL) {
   document.body.classList.add("movil");
   $("#btnEscanear").title = "Carpetas del pen e índice";
   if (!MODO_APP) $("#ix_html").style.display = "none";
+  $("#navIA").style.display = "none";
   if (!MODO_APP) leeAsa().then(g => { if (g && typeof g==="object" && !g.kind) ASAS = Object.assign({norm:null,bib:null,html:null}, g); pintaAvisoMovil(); });
   pintaAvisoMovil();
 }
